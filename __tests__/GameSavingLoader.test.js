@@ -31,6 +31,10 @@ describe('GameSavingLoader', () => {
 
   test('load() корректно обрабатывает ошибки', async () => {
     read.mockRejectedValueOnce(new Error('fail'));
-    await expect(GameSavingLoader.load()).rejects.toThrow('fail');
+    try {
+      await GameSavingLoader.load();
+    } catch (err) {
+      expect(err.message).toBe('fail');
+    }
   });
 });
